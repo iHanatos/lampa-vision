@@ -1,0 +1,27 @@
+name: Attach plugin to release
+
+# Каждый опубликованный релиз автоматически получает ассет lampa-vision.js,
+# поэтому постоянная ссылка releases/latest/download/lampa-vision.js
+# всегда отдаёт самый свежий файл плагина.
+# Every published release gets the lampa-vision.js asset automatically, so the
+# permanent install link always serves the newest build.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload the plugin as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" lampa-vision.js --clobber
