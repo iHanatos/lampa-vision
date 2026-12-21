@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lampa Vision — премиальная тема для Lampa</title>
+<meta name="description" content="Lampa Vision — дизайн-система для медиаплеера Lampa: горизонтальная навигация в шапке, три темы (Dark Glass, Light Glass, OLED Pure Black), hero-баннер и панель настроек.">
+<style>
+  :root {
+    --bg: #0a0e15;
+    --surface: rgba(21, 27, 38, .72);
+    --surface-3: rgba(255, 255, 255, .06);
+    --text: #eef2f9;
+    --text-2: rgba(219, 227, 240, .72);
+    --text-3: rgba(186, 199, 219, .5);
+    --border: rgba(255, 255, 255, .1);
+    --accent: #4ea3ff;
+    --accent-soft: rgba(78, 163, 255, .16);
+    --radius: 1.1rem;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(120% 78% at 12% -6%, rgba(78, 163, 255, .18) 0%, rgba(78, 163, 255, 0) 56%),
+      radial-gradient(90% 70% at 102% 104%, rgba(124, 92, 255, .14) 0%, rgba(124, 92, 255, 0) 62%),
+      var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 46rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, .5);
+    backdrop-filter: blur(1.4rem) saturate(1.4);
+    -webkit-backdrop-filter: blur(1.4rem) saturate(1.4);
+    overflow: hidden;
+  }
+
+  .head {
+    padding: 2.4rem 2.4rem 1.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(78, 163, 255, .35);
+    color: #9ecbff;
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: .9rem 0 .4rem;
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .body { padding: 1.6rem 2.4rem 2.4rem; }
+
+  .label {
+    font-size: .78rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin: 0 0 .5rem;
+  }
+
+  .urlbox {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .85rem 1rem;
+    border-radius: .8rem;
+    background: rgba(0, 0, 0, .35);
+    border: 1px solid var(--border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .92rem;
+    word-break: break-all;
+  }
+
+  .urlbox span { flex: 1 1 auto; }
+
+  button {
+    flex: 0 0 auto;
+    padding: .55rem 1rem;
+    border-radius: .6rem;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #05121f;
+    font: inherit;
+    font-weight: 600;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease;
+  }
+
+  button:hover { filter: brightness(1.08); }
+  button:active { transform: translateY(1px); }
+  button.ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
+
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .9rem; }
+
+  ol {
+    margin: 1.6rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--text-2);
+    line-height: 1.75;
+    font-size: .95rem;
+  }
+
+  ol code, .urlbox { color: #9ecbff; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-top: 1.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid rgba(255, 255, 255, .06);
+  }
+
+  .tag {
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+    border: 1px solid rgba(255, 255, 255, .07);
+    color: var(--text-2);
+    font-size: .82rem;
+  }
+
+  footer {
+    margin-top: 1.6rem;
+    color: var(--text-3);
+    font-size: .8rem;
+    line-height: 1.6;
+  }
+
+  a { color: #9ecbff; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="head">
+      <span class="badge">Lampa 3.x · один файл · ES5</span>
+      <h1>Lampa Vision</h1>
+      <p class="lead">
+        Премиальная дизайн-система для медиаплеера Lampa: горизонтальная навигация в шапке
+        вместо выезжающего бокового меню, три темы (Dark Glass, Light Glass, OLED Pure Black),
+        кинематографичный hero-баннер и полная панель настроек.
+      </p>
+    </div>
+
+    <div class="body">
+      <p class="label">Ссылка для установки</p>
+      <div class="urlbox">
+        <span id="link">…</span>
+        <button id="copy" type="button">Копировать</button>
+      </div>
+      <div class="row">
+        <a id="download" href="lampa-vision.js" download><button type="button" class="ghost">Скачать файл</button></a>
+      </div>
+
+      <p class="label" style="margin-top:1.6rem">Установка</p>
+      <ol>
+        <li>Откройте Lampa → <b>Настройки → Расширения</b> (в некоторых сборках — «Плагины»).</li>
+        <li>Нажмите «Добавить» и вставьте ссылку выше.</li>
+        <li>Перезагрузите Lampa — плагин применит тему автоматически.</li>
+      </ol>
+
+      <div class="tags">
+        <span class="tag">Горизонтальная навигация в шапке</span>
+        <span class="tag">Три темы</span>
+        <span class="tag">Hero-баннер</span>
+        <span class="tag">Панель настроек</span>
+        <span class="tag">Управление с пульта</span>
+        <span class="tag">Без изменения исходников Lampa</span>
+      </div>
+
+      <footer>
+        Lampa Vision — неофициальный плагин для <a href="https://github.com/yumata/lampa-source" target="_blank" rel="noopener">Lampa</a>.
+        Код распространяется «как есть», без гарантий. Все права на Lampa и на графику Apple
+        принадлежат их владельцам.
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var url = location.origin + '/lampa-vision.js';
+
+      document.getElementById('link').textContent = url;
+      document.getElementById('download').href = url;
+
+      document.getElementById('copy').addEventListener('click', function () {
+        var button = this;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url);
+        } else {
+          var area = document.createElement('textarea');
+
+          area.value = url;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+
+        button.textContent = 'Скопировано';
+        setTimeout(function () { button.textContent = 'Копировать'; }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>
