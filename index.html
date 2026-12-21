@@ -1,241 +1,667 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lampa Vision — премиальная тема для Lampa</title>
-<meta name="description" content="Lampa Vision — дизайн-система для медиаплеера Lampa: горизонтальная навигация в шапке, три темы (Dark Glass, Light Glass, OLED Pure Black), hero-баннер и панель настроек.">
+<title>Lampa Vision — премиальная дизайн-система для Lampa</title>
+<meta name="description" content="Lampa Vision — горизонтальная навигация в шапке вместо бокового меню, три темы, hero-баннер и панель настроек для медиаплеера Lampa. Один файл, ES5.">
+<meta property="og:title" content="Lampa Vision — премиальная дизайн-система для Lampa">
+<meta property="og:description" content="Навигация в шапке вместо выезжающего бокового меню, три темы, hero-баннер и панель настроек. Один файл, ES5, исходники Lampa не трогаются.">
+<meta property="og:image" content="https://ihanatos.github.io/lampa-vision/assets/cover.svg">
+<link rel="icon" href="https://ihanatos.github.io/lampa-vision/assets/icon.svg" type="image/svg+xml">
 <style>
   :root {
-    --bg: #0a0e15;
-    --surface: rgba(21, 27, 38, .72);
-    --surface-3: rgba(255, 255, 255, .06);
-    --text: #eef2f9;
-    --text-2: rgba(219, 227, 240, .72);
-    --text-3: rgba(186, 199, 219, .5);
-    --border: rgba(255, 255, 255, .1);
-    --accent: #4ea3ff;
-    --accent-soft: rgba(78, 163, 255, .16);
-    --radius: 1.1rem;
+    --bg: #080b13;
+    --bg-2: #0d1320;
+    --surface: rgba(19, 26, 42, .62);
+    --surface-2: rgba(255, 255, 255, .05);
+    --line: rgba(255, 255, 255, .1);
+    --text: #eef3fb;
+    --text-2: rgba(214, 226, 245, .74);
+    --text-3: rgba(180, 196, 222, .5);
+    --accent: #4c8dff;
+    --accent-2: #8b5cf6;
+    --accent-soft: rgba(76, 141, 255, .14);
+    --radius: 1.25rem;
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   * { box-sizing: border-box; }
 
+  html { scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    min-height: 100vh;
     font-family: var(--font);
     color: var(--text);
     background:
-      radial-gradient(120% 78% at 12% -6%, rgba(78, 163, 255, .18) 0%, rgba(78, 163, 255, 0) 56%),
-      radial-gradient(90% 70% at 102% 104%, rgba(124, 92, 255, .14) 0%, rgba(124, 92, 255, 0) 62%),
+      radial-gradient(120% 70% at 8% -10%, rgba(76, 141, 255, .22) 0%, rgba(76, 141, 255, 0) 58%),
+      radial-gradient(90% 60% at 100% 0%, rgba(139, 92, 246, .16) 0%, rgba(139, 92, 246, 0) 62%),
+      radial-gradient(70% 50% at 50% 100%, rgba(45, 212, 191, .08) 0%, rgba(45, 212, 191, 0) 60%),
       var(--bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 1.5rem;
+    background-attachment: fixed;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap {
-    width: 100%;
-    max-width: 46rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, .5);
-    backdrop-filter: blur(1.4rem) saturate(1.4);
-    -webkit-backdrop-filter: blur(1.4rem) saturate(1.4);
-    overflow: hidden;
+  [data-lang-block] { display: none; }
+  html[data-lang="ru"] [data-lang-block="ru"],
+  html[data-lang="en"] [data-lang-block="en"] { display: block; }
+  html[data-lang="ru"] [data-lang-block="ru"].inline,
+  html[data-lang="en"] [data-lang-block="en"].inline { display: inline; }
+
+  a { color: inherit; }
+
+  .wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- Шапка ---------- */
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(1.2rem) saturate(1.6);
+    -webkit-backdrop-filter: blur(1.2rem) saturate(1.6);
+    background: rgba(8, 11, 19, .72);
+    border-bottom: 1px solid var(--line);
   }
 
-  .head {
-    padding: 2.4rem 2.4rem 1.4rem;
-    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  .top__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    height: 3.6rem;
   }
 
-  .badge {
-    display: inline-block;
-    padding: .3rem .7rem;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    border: 1px solid rgba(78, 163, 255, .35);
-    color: #9ecbff;
-    font-size: .78rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-
-  h1 {
-    margin: .9rem 0 .4rem;
-    font-size: 2.1rem;
-    font-weight: 600;
-    letter-spacing: -.01em;
-  }
-
-  .lead {
-    margin: 0;
-    color: var(--text-2);
-    font-size: 1rem;
-    line-height: 1.55;
-  }
-
-  .body { padding: 1.6rem 2.4rem 2.4rem; }
-
-  .label {
-    font-size: .78rem;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    margin: 0 0 .5rem;
-  }
-
-  .urlbox {
+  .logo {
     display: flex;
     align-items: center;
     gap: .6rem;
-    padding: .85rem 1rem;
-    border-radius: .8rem;
-    background: rgba(0, 0, 0, .35);
-    border: 1px solid var(--border);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: .92rem;
-    word-break: break-all;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    font-size: 1.02rem;
   }
 
-  .urlbox span { flex: 1 1 auto; }
+  .logo img { width: 1.9rem; height: 1.9rem; border-radius: .55rem; display: block; }
 
-  button {
-    flex: 0 0 auto;
-    padding: .55rem 1rem;
-    border-radius: .6rem;
-    border: 1px solid transparent;
-    background: var(--accent);
-    color: #05121f;
+  .nav { display: flex; gap: 1.1rem; margin-left: auto; font-size: .92rem; color: var(--text-2); }
+
+  .nav a { text-decoration: none; transition: color .15s ease; }
+  .nav a:hover { color: var(--text); }
+
+  .lang {
+    display: flex;
+    padding: .2rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: .82rem;
+  }
+
+  .lang button {
+    border: 0;
+    background: transparent;
+    color: var(--text-3);
+    font: inherit;
+    font-weight: 600;
+    padding: .28rem .7rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+
+  .lang button.is-active { background: var(--accent); color: #04101f; }
+
+  /* ---------- Обложка ---------- */
+
+  .cover { margin-top: 2.4rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, .45); }
+  .cover img { display: block; width: 100%; height: auto; }
+
+  /* ---------- Секции ---------- */
+
+  section { padding: 3.6rem 0; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #9ecbff;
+    background: var(--accent-soft);
+    border: 1px solid rgba(76, 141, 255, .32);
+    border-radius: 999px;
+    padding: .3rem .8rem;
+  }
+
+  h1 {
+    margin: 1.1rem 0 .6rem;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: .5rem 0 1rem;
+    font-size: clamp(1.4rem, 3vw, 1.95rem);
+    letter-spacing: -.02em;
+    font-weight: 650;
+  }
+
+  h3 { margin: 0 0 .4rem; font-size: 1.03rem; font-weight: 620; letter-spacing: -.01em; }
+
+  .lead { margin: 0; max-width: 46rem; color: var(--text-2); font-size: 1.02rem; }
+
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); margin-top: 1.8rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.35rem;
+    backdrop-filter: blur(1rem);
+    -webkit-backdrop-filter: blur(1rem);
+  }
+
+  .card p { margin: .35rem 0 0; color: var(--text-2); font-size: .93rem; }
+
+  .ico {
+    width: 2.4rem; height: 2.4rem;
+    display: grid; place-items: center;
+    border-radius: .8rem;
+    background: var(--accent-soft);
+    border: 1px solid rgba(76, 141, 255, .28);
+    margin-bottom: .85rem;
+  }
+
+  .ico svg { width: 1.3rem; height: 1.3rem; stroke: #9ecbff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Установка ---------- */
+
+  .install { display: grid; gap: 1.4rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+
+  @media (max-width: 800px) { .install { grid-template-columns: 1fr; } .nav { display: none; } }
+
+  .urlbox {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .55rem .55rem .55rem .95rem;
+    border-radius: .9rem;
+    background: rgba(0, 0, 0, .42);
+    border: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: .86rem;
+    overflow: hidden;
+  }
+
+  .urlbox span { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9ecbff; }
+
+  button, .btn {
     font: inherit;
     font-weight: 600;
     font-size: .88rem;
     cursor: pointer;
-    transition: transform .15s ease, filter .15s ease;
+    border-radius: .7rem;
+    padding: .6rem 1rem;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #04101f;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    transition: filter .15s ease, transform .15s ease, background .15s ease;
   }
 
-  button:hover { filter: brightness(1.08); }
+  button:hover, .btn:hover { filter: brightness(1.08); }
   button:active { transform: translateY(1px); }
-  button.ghost { background: transparent; border-color: var(--border); color: var(--text-2); }
+
+  .btn--ghost { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+  .btn--ghost:hover { background: rgba(255, 255, 255, .1); }
 
   .row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .9rem; }
 
-  ol {
-    margin: 1.6rem 0 0;
-    padding-left: 1.2rem;
-    color: var(--text-2);
-    line-height: 1.75;
-    font-size: .95rem;
+  ol.steps { margin: .6rem 0 0; padding-left: 1.2rem; color: var(--text-2); font-size: .95rem; }
+  ol.steps li { margin-bottom: .5rem; }
+  ol.steps code, .urlbox code { color: #9ecbff; }
+
+  code {
+    font-family: var(--mono);
+    font-size: .88em;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    padding: .1rem .35rem;
   }
 
-  ol code, .urlbox { color: #9ecbff; }
+  /* ---------- Скриншоты ---------- */
 
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .45rem;
-    margin-top: 1.5rem;
-    padding-top: 1.3rem;
-    border-top: 1px solid rgba(255, 255, 255, .06);
+  .shots { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); margin-top: 1.6rem; }
+
+  .shot {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
   }
 
-  .tag {
-    padding: .3rem .7rem;
-    border-radius: 999px;
-    background: var(--surface-3);
-    border: 1px solid rgba(255, 255, 255, .07);
-    color: var(--text-2);
-    font-size: .82rem;
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: .7rem .9rem .85rem; color: var(--text-3); font-size: .84rem; }
+
+  /* ---------- Донат ---------- */
+
+  .donate { display: grid; gap: 1.6rem; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+
+  @media (max-width: 640px) { .donate { grid-template-columns: 1fr; justify-items: start; } }
+
+  .qr {
+    width: 10.5rem; height: 10.5rem;
+    padding: .6rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, .45);
   }
+
+  .qr img { width: 100%; height: 100%; display: block; border-radius: .4rem; }
 
   footer {
-    margin-top: 1.6rem;
+    border-top: 1px solid var(--line);
+    padding: 2.4rem 0 3rem;
     color: var(--text-3);
-    font-size: .8rem;
-    line-height: 1.6;
+    font-size: .85rem;
   }
 
-  a { color: #9ecbff; }
+  footer a { color: var(--text-2); }
+
+  .foot { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.4rem; }
+
+  .chip {
+    font-size: .8rem;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .3rem .75rem;
+  }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="head">
-      <span class="badge">Lampa 3.x · один файл · ES5</span>
-      <h1>Lampa Vision</h1>
-      <p class="lead">
-        Премиальная дизайн-система для медиаплеера Lampa: горизонтальная навигация в шапке
-        вместо выезжающего бокового меню, три темы (Dark Glass, Light Glass, OLED Pure Black),
-        кинематографичный hero-баннер и полная панель настроек.
+
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="logo" href="#top">
+      <img src="assets/icon.svg" alt="Lampa Vision">
+      <span>Lampa Vision</span>
+    </a>
+    <nav class="nav">
+      <a href="#features" data-i18n="nav_features">Возможности</a>
+      <a href="#themes" data-i18n="nav_themes">Темы</a>
+      <a href="#install" data-i18n="nav_install">Установка</a>
+      <a href="#support" data-i18n="nav_support">Поддержать</a>
+    </nav>
+    <div class="lang">
+      <button type="button" data-set-lang="ru">RU</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap">
+    <div class="cover">
+      <img src="assets/cover.svg" alt="Lampa Vision" id="cover-img">
+    </div>
+
+    <section>
+      <span class="eyebrow" data-i18n="eyebrow">Lampa 3.x · один файл · ES5</span>
+      <h1 data-i18n="title">Lampa Vision</h1>
+      <p class="lead" data-i18n="lead">
+        Премиальная дизайн-система для медиаплеера Lampa: горизонтальная навигация в шапке вместо
+        выезжающего бокового меню, три темы, кинематографичный hero-баннер и полная панель настроек.
       </p>
+      <div class="badges">
+        <span class="chip">v1.0.0</span>
+        <span class="chip">Lampa 3.5.3</span>
+        <span class="chip">ES5</span>
+        <span class="chip" data-i18n="badge_ru">Русский / English</span>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 data-i18n="install_title">Установка</h2>
+      <div class="install">
+        <div class="card">
+          <p class="label" style="margin:0 0 .5rem;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)" data-i18n="install_label">Постоянная ссылка</p>
+          <div class="urlbox">
+            <span id="link">https://github.com/iHanatos/lampa-vision/releases/latest/download/lampa-vision.js</span>
+            <button type="button" id="copy" data-i18n="copy">Копировать</button>
+          </div>
+          <div class="row">
+            <a class="btn" id="download" href="https://github.com/iHanatos/lampa-vision/releases/latest/download/lampa-vision.js" data-i18n="download">Скачать файл</a>
+            <a class="btn btn--ghost" href="https://github.com/iHanatos/lampa-vision/releases/latest" data-i18n="releases">Релизы</a>
+            <a class="btn btn--ghost" href="https://github.com/iHanatos/lampa-vision" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          <p style="margin:.9rem 0 0;color:var(--text-3);font-size:.83rem" data-i18n="install_note">
+            Адрес не меняется и всегда отдаёт самый свежий релиз с GitHub — новая версия приезжает
+            после перезапуска Lampa, без ожидания обновления CDN-кэша.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="steps_title">Как подключить</h3>
+          <ol class="steps">
+            <li data-i18n="step1">Откройте Lampa → <b>Настройки → Расширения</b> (в некоторых сборках — «Плагины»).</li>
+            <li data-i18n="step2">Нажмите «Добавить плагин» и вставьте ссылку выше.</li>
+            <li data-i18n="step3">Lampa скачает файл, перезапустите приложение — плагин применит оформление автоматически.</li>
+          </ol>
+          <p style="margin:1rem 0 0;color:var(--text-3);font-size:.83rem" data-i18n="cub_note">
+            Та же ссылка работает в CUB: «Мои плагины» → «Добавить новый плагин», профиль — «Общий».
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 data-i18n="features_title">Возможности</h2>
+      <p class="lead" data-i18n="features_lead">
+        Плагин не трогает исходники Lampa: у него собственные классы и переменные, а вся логика
+        переходов остаётся родной.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h10"/></svg></div>
+          <h3 data-i18n="f1_title">Навигация в шапке</h3>
+          <p data-i18n="f1_text">Горизонтальная полоса вкладок вместо выезжающего меню. Вкладки вызывают штатные действия Lampa, поэтому роутер и редактор меню работают как обычно.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
+          <h3 data-i18n="f2_title">Три темы</h3>
+          <p data-i18n="f2_text">Dark Glass, Light Glass и OLED Pure Black. У каждой свой фон и акцентный цвет, в палитре 7 готовых акцентов, стекло настраивается по прозрачности, размытию и скруглению.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></div>
+          <h3 data-i18n="f3_title">Hero-баннер</h3>
+          <p data-i18n="f3_text">Кинематографичная строка с крупными карточками на главном экране — сделана штатным механизмом Lampa, поэтому D-pad не ломается.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/></svg></div>
+          <h3 data-i18n="f4_title">Панель настроек</h3>
+          <p data-i18n="f4_text">Собственный экран оформления плюс нативный раздел в настройках Lampa: навигация, типографика, плотность, анимации и OLED-параметры.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+          <h3 data-i18n="f5_title">Производительность</h3>
+          <p data-i18n="f5_text">Никаких циклов анимации и никакого JS на карточку: только CSS-переходы. Размытие — лишь на крупных панелях, чтобы ТВ не тормозил.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div>
+          <h3 data-i18n="f6_title">Управление с пульта</h3>
+          <p data-i18n="f6_text">Полоса вкладок листается влево-вправо с авто-доскроллом, лист разделов — сеткой с навигацией стрелками, всё как в родном меню Lampa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes">
+      <h2 data-i18n="themes_title">Темы</h2>
+      <p class="lead" data-i18n="themes_lead">Скриншоты сделаны в настоящей Lampa 3.5.3 при разрешении 1920×1080.</p>
+      <div class="shots">
+        <figure class="shot">
+          <img src="docs/screenshots/dark-glass.png" alt="Dark Glass">
+          <figcaption data-i18n="cap_dark">Dark Glass — тёмное стекло и холодные блики</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="docs/screenshots/light-glass.png" alt="Light Glass">
+          <figcaption data-i18n="cap_light">Light Glass — светлая база и мягкие тени</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="docs/screenshots/oled-black.png" alt="OLED Pure Black">
+          <figcaption data-i18n="cap_oled">OLED Pure Black — абсолютный чёрный</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="docs/screenshots/more-sheet.png" alt="More sheet">
+          <figcaption data-i18n="cap_more">Лист разделов «Ещё» со всеми пунктами меню Lampa</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="support">
+      <h2 data-i18n="support_title">Поддержать автора</h2>
+      <div class="card">
+        <div class="donate">
+          <div class="qr">
+            <img src="https://files.donationalerts.com/uploads/qr/8814263/qr_dd68d9b9710c318188cf427215bebda4.png" alt="QR">
+          </div>
+          <div>
+            <h3 data-i18n="support_head">Поддержка добровольная</h3>
+            <p style="margin:.2rem 0 0;color:var(--text-2)" data-i18n="support_text">
+              Плагин бесплатный и полностью рабочий без поддержки: можно угостить автора кофе —
+              отсканируйте QR-код или откройте страницу поддержки.
+            </p>
+            <div class="row">
+              <a class="btn" href="https://www.donationalerts.com/r/hanatos" target="_blank" rel="noopener" data-i18n="support_btn">Купить автору кофе</a>
+              <a class="btn btn--ghost" href="https://github.com/iHanatos/lampa-vision/issues" target="_blank" rel="noopener" data-i18n="issues_btn">Сообщить о проблеме</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div style="color:var(--text-2);margin-bottom:.3rem">Lampa Vision — <a href="https://github.com/iHanatos">Hanatos</a> · v1.0.0</div>
+      <div data-i18n="foot_license">
+        Код распространяется «как есть», без гарантий. Плагин не связан с Lampa: автор не имеет
+        отношения к проекту и не получает от него дохода. Права на товарные знаки принадлежат их
+        владельцам.
+      </div>
     </div>
-
-    <div class="body">
-      <p class="label">Ссылка для установки</p>
-      <div class="urlbox">
-        <span id="link">…</span>
-        <button id="copy" type="button">Копировать</button>
-      </div>
-      <div class="row">
-        <a id="download" href="lampa-vision.js" download><button type="button" class="ghost">Скачать файл</button></a>
-      </div>
-
-      <p class="label" style="margin-top:1.6rem">Установка</p>
-      <ol>
-        <li>Откройте Lampa → <b>Настройки → Расширения</b> (в некоторых сборках — «Плагины»).</li>
-        <li>Нажмите «Добавить» и вставьте ссылку выше.</li>
-        <li>Перезагрузите Lampa — плагин применит тему автоматически.</li>
-      </ol>
-
-      <div class="tags">
-        <span class="tag">Горизонтальная навигация в шапке</span>
-        <span class="tag">Три темы</span>
-        <span class="tag">Hero-баннер</span>
-        <span class="tag">Панель настроек</span>
-        <span class="tag">Управление с пульта</span>
-        <span class="tag">Без изменения исходников Lampa</span>
-      </div>
-
-      <footer>
-        Lampa Vision — неофициальный плагин для <a href="https://github.com/yumata/lampa-source" target="_blank" rel="noopener">Lampa</a>.
-        Код распространяется «как есть», без гарантий. Все права на Lampa и на графику Apple
-        принадлежат их владельцам.
-      </footer>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="https://github.com/iHanatos/lampa-vision" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/iHanatos/lampa-vision/blob/main/README.md" target="_blank" rel="noopener" data-i18n="foot_docs">Документация</a>
+      <a href="https://github.com/iHanatos/lampa-vision/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+      <a href="https://github.com/iHanatos/lampa-vision/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>
     </div>
-  </main>
+  </div>
+</footer>
 
-  <script>
-    (function () {
-      var url = location.origin + '/lampa-vision.js';
+<script>
+(function () {
+  var DICT = {
+    ru: {
+      'nav_features': 'Возможности',
+      'nav_themes': 'Темы',
+      'nav_install': 'Установка',
+      'nav_support': 'Поддержать',
+      'eyebrow': 'Lampa 3.x · один файл · ES5',
+      'title': 'Lampa Vision',
+      'lead': 'Премиальная дизайн-система для медиаплеера Lampa: горизонтальная навигация в шапке вместо выезжающего бокового меню, три темы, кинематографичный hero-баннер и полная панель настроек.',
+      'badge_ru': 'Русский / English',
+      'install_title': 'Установка',
+      'install_label': 'Постоянная ссылка',
+      'copy': 'Копировать',
+      'download': 'Скачать файл',
+      'releases': 'Релизы',
+      'install_note': 'Адрес не меняется и всегда отдаёт самый свежий релиз с GitHub — новая версия приезжает после перезапуска Lampa, без ожидания обновления CDN-кэша.',
+      'steps_title': 'Как подключить',
+      'step1': 'Откройте Lampa → Настройки → Расширения (в некоторых сборках — «Плагины»).',
+      'step2': 'Нажмите «Добавить плагин» и вставьте ссылку выше.',
+      'step3': 'Lampa скачает файл, перезапустите приложение — плагин применит оформление автоматически.',
+      'cub_note': 'Та же ссылка работает в CUB: «Мои плагины» → «Добавить новый плагин», профиль — «Общий».',
+      'features_title': 'Возможности',
+      'features_lead': 'Плагин не трогает исходники Lampa: у него собственные классы и переменные, а вся логика переходов остаётся родной.',
+      'f1_title': 'Навигация в шапке',
+      'f1_text': 'Горизонтальная полоса вкладок вместо выезжающего меню. Вкладки вызывают штатные действия Lampa, поэтому роутер и редактор меню работают как обычно.',
+      'f2_title': 'Три темы',
+      'f2_text': 'Dark Glass, Light Glass и OLED Pure Black. У каждой — 7 градиентов и свой акцентный цвет, стекло настраивается по прозрачности, размытию и скруглению.',
+      'f3_title': 'Hero-баннер',
+      'f3_text': 'Кинематографичная строка с крупными карточками на главном экране — сделана штатным механизмом Lampa, поэтому D-pad не ломается.',
+      'f4_title': 'Панель настроек',
+      'f4_text': 'Собственный экран оформления плюс нативный раздел в настройках Lampa: навигация, типографика, плотность, анимации и OLED-параметры.',
+      'f5_title': 'Производительность',
+      'f5_text': 'Никаких циклов анимации и никакого JS на карточку: только CSS-переходы. Размытие — лишь на крупных панелях, чтобы ТВ не тормозил.',
+      'f6_title': 'Управление с пульта',
+      'f6_text': 'Полоса вкладок листается влево-вправо с авто-доскроллом, лист разделов — сеткой с навигацией стрелками, всё как в родном меню Lampa.',
+      'themes_title': 'Темы',
+      'themes_lead': 'Скриншоты сделаны в настоящей Lampa 3.5.3 при разрешении 1920×1080.',
+      'cap_dark': 'Dark Glass — тёмное стекло и холодные блики',
+      'cap_light': 'Light Glass — светлая база и мягкие тени',
+      'cap_oled': 'OLED Pure Black — абсолютный чёрный',
+      'cap_more': 'Лист разделов «Ещё» со всеми пунктами меню Lampa',
+      'support_title': 'Поддержать автора',
+      'support_head': 'Поддержка добровольная',
+      'support_text': 'Плагин бесплатный и полностью рабочий без поддержки: можно угостить автора кофе — отсканируйте QR-код или откройте страницу поддержки.',
+      'support_btn': 'Купить автору кофе',
+      'issues_btn': 'Сообщить о проблеме',
+      'foot_license': 'Код распространяется «как есть», без гарантий. Плагин не связан с Lampa: автор не имеет отношения к проекту и не получает от него дохода. Права на товарные знаки принадлежат их владельцам.',
+      'foot_docs': 'Документация',
+      'copied': 'Скопировано'
+    },
+    en: {
+      'nav_features': 'Features',
+      'nav_themes': 'Themes',
+      'nav_install': 'Install',
+      'nav_support': 'Support',
+      'eyebrow': 'Lampa 3.x · one file · ES5',
+      'title': 'Lampa Vision',
+      'lead': 'A premium design system for the Lampa media player: horizontal navigation in the header instead of a sliding side menu, three themes, a cinematic hero banner and a full settings panel.',
+      'badge_ru': 'Русский / English',
+      'install_title': 'Installation',
+      'install_label': 'Permanent link',
+      'copy': 'Copy',
+      'download': 'Download the file',
+      'releases': 'Releases',
+      'install_note': 'The address never changes and always serves the newest release straight from GitHub — a new version reaches you after restarting Lampa, with no CDN cache delay.',
+      'steps_title': 'How to install',
+      'step1': 'Open Lampa → Settings → Extensions (in some builds — «Plugins»).',
+      'step2': 'Press «Add plugin» and paste the link above.',
+      'step3': 'Lampa downloads the file — restart the app and the plugin applies the look automatically.',
+      'cub_note': 'The same link works in CUB: “My plugins” → “Add a new plugin”, profile — “Common”.',
+      'features_title': 'Features',
+      'features_lead': 'The plugin does not touch the Lampa sources: it has its own classes and variables, while every transition stays native.',
+      'f1_title': 'Header navigation',
+      'f1_text': 'A horizontal strip of tabs instead of the sliding side menu. The tabs trigger native Lampa actions, so the router and the menu editor keep working as usual.',
+      'f2_title': 'Three themes',
+      'f2_text': 'Dark Glass, Light Glass and OLED Pure Black — each with its own background and accent colour, 7 ready-made accents in the palette; the glass is adjustable in transparency, blur and corner radius.',
+      'f3_title': 'Hero banner',
+      'f3_text': 'A cinematic row with large cards on the home screen — built with the native Lampa mechanism, so the D-pad is never broken.',
+      'f4_title': 'Settings panel',
+      'f4_text': 'A dedicated appearance screen plus a native section in the Lampa settings: navigation, typography, density, animations and OLED options.',
+      'f5_title': 'Performance',
+      'f5_text': 'No animation loops and no JS per card — only CSS transitions. The blur is applied to large panels only, so the TV stays fast.',
+      'f6_title': 'Remote-friendly',
+      'f6_text': 'The tab strip scrolls left and right on its own, the section sheet is a grid you can walk with the arrow keys — just like the native Lampa menu.',
+      'themes_title': 'Themes',
+      'themes_lead': 'The screenshots are taken in a real Lampa 3.5.3 at 1920×1080.',
+      'cap_dark': 'Dark Glass — dark glass and cold highlights',
+      'cap_light': 'Light Glass — a light base and soft shadows',
+      'cap_oled': 'OLED Pure Black — absolute black',
+      'cap_more': 'The «More» sheet with every item of the Lampa menu',
+      'support_title': 'Support the author',
+      'support_head': 'Support is voluntary',
+      'support_text': 'The plugin is free and fully working without support: you can buy the author a coffee — scan the QR code or open the support page.',
+      'support_btn': 'Buy the author a coffee',
+      'issues_btn': 'Report an issue',
+      'foot_license': 'The code is provided as is, without warranty. The plugin is not affiliated with Lampa: the author has no relation to the project and receives no income from it. Trademarks belong to their respective owners.',
+      'foot_docs': 'Documentation',
+      'copied': 'Copied'
+    }
+  };
 
-      document.getElementById('link').textContent = url;
-      document.getElementById('download').href = url;
+  var LINK = 'https://github.com/iHanatos/lampa-vision/releases/latest/download/lampa-vision.js';
+  var root = document.documentElement;
 
-      document.getElementById('copy').addEventListener('click', function () {
-        var button = this;
+  function apply(lang) {
+    var dict = DICT[lang] || DICT.ru;
 
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url);
-        } else {
-          var area = document.createElement('textarea');
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'ru' ? 'ru' : 'en');
 
-          area.value = url;
-          document.body.appendChild(area);
-          area.select();
-          document.execCommand('copy');
-          area.remove();
-        }
+    var nodes = document.querySelectorAll('[data-i18n]');
 
-        button.textContent = 'Скопировано';
-        setTimeout(function () { button.textContent = 'Копировать'; }, 1600);
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+
+      if (dict[key]) nodes[i].innerHTML = dict[key];
+    }
+
+    var cover = document.getElementById('cover-img');
+
+    if (cover) cover.setAttribute('src', 'assets/' + (lang === 'ru' ? 'cover.svg' : 'cover-en.svg'));
+
+    var buttons = document.querySelectorAll('[data-set-lang]');
+
+    for (var j = 0; j < buttons.length; j++) {
+      if (buttons[j].getAttribute('data-set-lang') === lang) buttons[j].className = 'is-active';
+      else buttons[j].className = '';
+    }
+
+    try { localStorage.setItem('lv_page_lang', lang); } catch (e) {}
+  }
+
+  var saved = null;
+
+  try { saved = localStorage.getItem('lv_page_lang'); } catch (e) {}
+
+  var forced = (location.search || '').match(/[?&]lang=(ru|en)/);
+
+  if (forced) saved = forced[1];
+
+  if (!saved) {
+    saved = (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+  }
+
+  apply(saved);
+
+  var langButtons = document.querySelectorAll('[data-set-lang]');
+
+  for (var i = 0; i < langButtons.length; i++) {
+    (function (button) {
+      button.addEventListener('click', function () {
+        apply(button.getAttribute('data-set-lang'));
       });
-    })();
-  </script>
+    })(langButtons[i]);
+  }
+
+  var copy = document.getElementById('copy');
+
+  if (copy) {
+    copy.addEventListener('click', function () {
+      var button = this;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(LINK);
+      } else {
+        var area = document.createElement('textarea');
+
+        area.value = LINK;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+
+      var current = (root.getAttribute('data-lang') === 'en') ? 'Copied' : 'Скопировано';
+
+      button.textContent = current;
+      setTimeout(function () {
+        var dict = DICT[root.getAttribute('data-lang')] || DICT.ru;
+
+        button.textContent = dict.copy;
+      }, 1600);
+    });
+  }
+})();
+</script>
 </body>
 </html>
