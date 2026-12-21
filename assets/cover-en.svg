@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="36" x2="1492" y2="676" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A0E18"/>
+      <stop offset=".54" stop-color="#111A2E"/>
+      <stop offset="1" stop-color="#1B2440"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="1098" y1="80" x2="1550" y2="571" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C8DFF" stop-opacity=".82"/>
+      <stop offset=".46" stop-color="#7C5CFF" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="117" y1="429" x2="474" y2="429" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6AA6FF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="880" y1="110" x2="1520" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#121A2B"/>
+      <stop offset="1" stop-color="#0B111C"/>
+    </linearGradient>
+    <linearGradient id="heroCard" x1="904" y1="190" x2="1496" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2C6BE0" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#6D4BE0" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#101827" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="post1" x1="904" y1="364" x2="1040" y2="544" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3C7BE0"/>
+      <stop offset="1" stop-color="#141E33"/>
+    </linearGradient>
+    <linearGradient id="post2" x1="1056" y1="364" x2="1192" y2="544" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#1A1636"/>
+    </linearGradient>
+    <linearGradient id="post3" x1="1208" y1="364" x2="1344" y2="544" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#10262C"/>
+    </linearGradient>
+    <linearGradient id="post4" x1="1360" y1="364" x2="1496" y2="544" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#2A1E12"/>
+    </linearGradient>
+    <filter id="blur" x="872" y="39" width="790" height="654" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="66"/>
+    </filter>
+    <filter id="shadow" x="836" y="70" width="728" height="544" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+      <feOffset dy="24"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="680" rx="34" fill="url(#bg)"/>
+  <circle cx="1282" cy="360" r="250" fill="url(#glow)" opacity=".5" filter="url(#blur)"/>
+
+  <g opacity=".14" stroke="#8FA6D8">
+    <path d="M0 568.5h1600M0 616.5h1600M0 664.5h1600"/>
+    <path d="M944 0v680M1008 0v680M1072 0v680M1136 0v680M1200 0v680M1264 0v680M1328 0v680M1392 0v680M1456 0v680M1520 0v680" opacity=".35"/>
+  </g>
+
+  <g transform="translate(116 106)">
+    <rect width="54" height="54" rx="16" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".15"/>
+    <path d="M14 27s6.5-11 13-11 13 11 13 11-6.5 11-13 11-13-11-13-11Z" stroke="#8FC2FF" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="27" cy="27" r="4.4" stroke="#8FC2FF" stroke-width="2.6"/>
+  </g>
+
+  <text x="188" y="141" fill="#9FB2D6" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3.8">LAMPA  ×  VISION</text>
+
+  <text x="116" y="282" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="82" font-weight="750" letter-spacing="-3.8">Lampa Vision</text>
+  <rect x="119" y="316" width="188" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="116" y="374" fill="#DDE6F8" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="450">Header navigation instead of a side menu</text>
+  <text x="116" y="410" fill="#DDE6F8" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="450">and three premium themes for Lampa</text>
+  <text x="116" y="452" fill="#8FA0C4" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="1.1">CREATED BY HANATOS</text>
+
+  <g transform="translate(116 469)">
+    <rect width="248" height="43" rx="21.5" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <circle cx="22" cy="21.5" r="5" fill="#9BE6C0"/>
+    <text x="38" y="27" fill="#F4F1FF" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="650" letter-spacing=".3">HEADER NAVIGATION</text>
+    <rect x="268" width="176" height="43" rx="21.5" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="m290 14 11 11-11 11" stroke="#8FC2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="310" y="27" fill="#F4F1FF" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="650" letter-spacing=".25">THREE THEMES</text>
+    <rect x="464" width="204" height="43" rx="21.5" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <path d="M486 22.5h12m-6-6v12" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round"/>
+    <text x="508" y="27" fill="#F4F1FF" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="650" letter-spacing=".25">ONE FILE · ES5</text>
+  </g>
+
+  <text x="116" y="600" fill="#7E8DB4" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="500" letter-spacing="1.3">DARK GLASS  ·  LIGHT GLASS  ·  OLED PURE BLACK</text>
+
+  <g filter="url(#shadow)">
+    <rect x="880" y="110" width="640" height="460" rx="30" fill="url(#frame)" stroke="#FFFFFF" stroke-opacity=".14"/>
+
+    <g>
+      <rect x="904" y="134" width="96" height="34" rx="17" fill="#4C8DFF"/>
+      <text x="952" y="156" fill="#061021" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700">Home</text>
+      <text x="1024" y="156" fill="#A9B8D6" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Movies</text>
+      <text x="1096" y="156" fill="#A9B8D6" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Series</text>
+      <text x="1182" y="156" fill="#A9B8D6" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Catalog</text>
+      <text x="1264" y="156" fill="#A9B8D6" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">Favorites</text>
+      <rect x="1348" y="134" width="62" height="34" rx="17" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <text x="1379" y="156" fill="#C4D0E8" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">More</text>
+      <circle cx="1440" cy="151" r="15" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".12"/>
+      <circle cx="1476" cy="151" r="15" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".12"/>
+    </g>
+
+    <rect x="904" y="190" width="592" height="150" rx="20" fill="url(#heroCard)" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <rect x="928" y="216" width="196" height="16" rx="8" fill="#FFFFFF" fill-opacity=".85"/>
+    <rect x="928" y="248" width="318" height="10" rx="5" fill="#FFFFFF" fill-opacity=".38"/>
+    <rect x="928" y="272" width="236" height="10" rx="5" fill="#FFFFFF" fill-opacity=".26"/>
+    <rect x="928" y="302" width="96" height="22" rx="11" fill="#FFFFFF" fill-opacity=".12"/>
+
+    <g>
+      <rect x="904" y="364" width="136" height="180" rx="18" fill="url(#post1)" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <circle cx="958" cy="424" r="30" fill="#BFD8FF" fill-opacity=".3"/>
+      <rect x="920" y="502" width="92" height="9" rx="4.5" fill="#FFFFFF" fill-opacity=".62"/>
+      <rect x="920" y="520" width="60" height="7" rx="3.5" fill="#FFFFFF" fill-opacity=".34"/>
+    </g>
+    <g>
+      <rect x="1056" y="364" width="136" height="180" rx="18" fill="url(#post2)" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <circle cx="1110" cy="424" r="30" fill="#E4D4FF" fill-opacity=".28"/>
+      <rect x="1072" y="502" width="104" height="9" rx="4.5" fill="#FFFFFF" fill-opacity=".62"/>
+      <rect x="1072" y="520" width="56" height="7" rx="3.5" fill="#FFFFFF" fill-opacity=".34"/>
+    </g>
+    <g>
+      <rect x="1208" y="364" width="136" height="180" rx="18" fill="url(#post3)" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <circle cx="1262" cy="424" r="30" fill="#C8FFF4" fill-opacity=".26"/>
+      <rect x="1224" y="502" width="84" height="9" rx="4.5" fill="#FFFFFF" fill-opacity=".62"/>
+      <rect x="1224" y="520" width="64" height="7" rx="3.5" fill="#FFFFFF" fill-opacity=".34"/>
+    </g>
+    <g>
+      <rect x="1360" y="364" width="136" height="180" rx="18" fill="url(#post4)" stroke="#FFFFFF" stroke-opacity=".1"/>
+      <circle cx="1414" cy="424" r="30" fill="#FFE3B8" fill-opacity=".26"/>
+      <rect x="1376" y="502" width="96" height="9" rx="4.5" fill="#FFFFFF" fill-opacity=".62"/>
+      <rect x="1376" y="520" width="52" height="7" rx="3.5" fill="#FFFFFF" fill-opacity=".34"/>
+    </g>
+  </g>
+
+  <g transform="translate(1262 574)">
+    <rect width="180" height="48" rx="24" fill="#0E1626" stroke="#FFFFFF" stroke-opacity=".2"/>
+    <circle cx="26" cy="24" r="5" fill="#9BE6C0"/>
+    <text x="43" y="30" fill="#E7EEFB" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing=".6">VERSION 1.0.0</text>
+  </g>
+</svg>
