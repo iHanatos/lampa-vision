@@ -1,0 +1,127 @@
+LAMPA VISION — ЛИЦЕНЗИЯ НА ИСХОДНЫЙ КОД 1.0
+LAMPA VISION SOURCE LICENSE 1.0
+
+© 2026 Hanatos (Ханатос). Все права защищены. / All rights reserved.
+
+Плагин «Lampa Vision» для Lampa · https://github.com/iHanatos/lampa-vision
+
+ВАЖНО: это лицензия на исходный код (source-available), а не открытая лицензия в смысле Open Source Initiative. Открытый доступ к коду не даёт права копировать, изменять и распространять его.
+
+IMPORTANT: this is a source-available license, not an open-source license as defined by the Open Source Initiative. Public access to the code does not grant the right to copy, modify or redistribute it.
+
+
+КРАТКО, БЕЗ ЮРИДИЧЕСКОГО ЯЗЫКА / PLAIN-LANGUAGE SUMMARY
+
+RU:
+- Бесплатно пользоваться плагином можно: поставить его в Lampa на своих устройствах, смотреть свои списки, менять свои настройки оформления.
+- Код нельзя копировать, изменять, оформлять в форк, модификацию или новую версию и публиковать без письменного разрешения автора. На доработку или на использование кода в своей разработке разрешение нужно запросить заранее.
+- Права на код принадлежат автору — Ханатосу.
+- Плагин не связан с Lampa: автор не имеет отношения к этому проекту и не получает от него дохода. Плагин не требует подписки, оплаты или учётной записи и не собирает персональные данные.
+
+EN:
+- You may use the plugin free of charge: install it in Lampa on your own devices, browse your own content and change your own appearance settings.
+- You may not copy the code, modify it, turn it into a fork, a mod or a new version and publish it without the author’s written permission. Ask for permission before extending the plugin or reusing its code in your own work.
+- The copyright in the code belongs to the author — Hanatos.
+- The plugin is not affiliated with Lampa: the author has no relation to that project and earns nothing from it. The plugin requires no subscription, no payment and no account, and collects no personal data.
+
+
+=====================================================================
+РУССКИЙ (основной текст)
+=====================================================================
+
+1. ПРЕДМЕТ СОГЛАШЕНИЯ
+
+1.1. Настоящее соглашение регулирует условия использования исходного кода плагина «Lampa Vision» для Lampa (далее — «Плагин»), размещённого в репозитории https://github.com/iHanatos/lampa-vision (далее — «Репозиторий»).
+
+1.2. Автором Плагина и единственным правообладателем его исходного кода является Ханатос (Hanatos) (далее — «Автор»). Авторские права на Плагин принадлежат Автору и охраняются законодательством об авторском праве и смежных правах.
+
+1.3. Плагин не является частью Lampa, не входит в его поставку и распространяется отдельно.
+
+2. БЕСПЛАТНОЕ ИСПОЛЬЗОВАНИЕ
+
+2.1. Автор предоставляет безвозмездную, неисключительную, безвозвратную и не подлежащую отзыву лицензию на использование Плагина в личных некоммерческих целях: установка и запуск в Lampa на личных устройствах, просмотр собственных списков, изменение собственных настроек оформления и раскладки, использование в собственных разработках без изменения исходного кода.
+
+2.2. Распространение Плагина в исходном виде (перепостановка готового файла lampa-vision.js, зеркалирование официального релиза или ссылки на него) разрешено без дополнительного согласования при сохранении настоящего соглашения и указания авторства.
+
+3. ЗАПРЕТ НА КОПИРОВАНИЕ, ИЗМЕНЕНИЕ И ПЕРЕИЗДАНИЕ
+
+3.1. Запрещено копировать, воспроизводить, декомпилировать или иным образом извлекать исходный код Плагина, вносить в него изменения, создавать производные работы, форки, модификации или новые версии (в том числе на основе кода Плагина), публиковать их либо распространять — без предварительного письменного разрешения Автора.
+
+3.2. Лицо, желающее доработать Плагин или использовать написанный им код в собственной разработке, обязано заранее обратиться к Автору за письменным разрешением. Разрешение предоставляется в индивидуальном порядке; молчание или отсутствие ответа не считается разрешением.
+
+3.3. Автор вправе предоставить письменное разрешение на использование кода Плагина на условиях, которые сочтёт нужными, в том числе с указанием авторства и срока действия.
+
+4. ОТСУТСТВИЕ ГАРАНТИЙ
+
+4.1. Плагин предоставляется «как есть» (as is), без гарантий работоспособности, пригодности для конкретных целей и отсутствия ошибок. Автор не несёт ответственности за убытки, возникшие в результате использования или невозможности использования Плагина, включая потерю данных, недоступность сервисов Lampa, а также любые косвенные убытки.
+
+5. ДИСКЛЕЙМЕР: ОТНОШЕНИЕ К LAMPA, ТОРГОВЫЕ МАРКИ И ДАННЫЕ
+
+5.1. Плагин не связан с Lampa и его правообладателями. Автор не является работником, партнёром, представителем или агентом Lampa, не имеет с ним договорных отношений и не получает от него дохода, вознаграждения или иных выплат.
+
+5.2. Наименования «Lampa Vision» и «Lampa» и иные названия используются исключительно для описания совместимости. Права на товарные знаки, названия и оформление принадлежат их правообладателям.
+
+5.3. Плагин не требует подписки, оплаты или учётной записи, не запрашивает и не хранит логины, пароли, токены и иные персональные данные пользователей, а также не собирает статистику использования. Настройки Плагина хранятся в локальном хранилище Lampa на устройстве пользователя.
+
+5.4. Плагин изменяет только внешний вид интерфейса Lampa: штатные разделы, карточки, настройки и медиаконтент он не добавляет, не изменяет и не удаляет. Кнопка поддержки автора добровольная — Плагин полностью работоспособен без неё.
+
+6. ИЗМЕНЕНИЕ СОГЛАШЕНИЯ
+
+6.1. Автор вправе изменять настоящее соглашение. Новая редакция действует с момента публикации в Репозитории и распространяется на все последующие использования Плагина.
+
+6.2. Плагин, распространяемый в составе настоящего соглашения, распространяется в том числе на условиях раздела 5 (дисклеймер) и раздела 3 (запрет на копирование и модификацию).
+
+7. КОНТАКТЫ
+
+7.1. Вопросы и запросы на разрешение: https://github.com/iHanatos/lampa-vision/issues
+
+
+=====================================================================
+ENGLISH (translation, the Russian text above prevails)
+=====================================================================
+
+1. SUBJECT OF THE AGREEMENT
+
+1.1. This agreement governs the terms of use of the source code of the “Lampa Vision” plugin for Lampa (the “Plugin”), published in the repository https://github.com/iHanatos/lampa-vision (the “Repository”).
+
+1.2. The author of the Plugin and the sole copyright holder of its source code is Hanatos (the “Author”). Copyright in the Plugin belongs to the Author and is protected by copyright and related rights legislation.
+
+1.3. The Plugin is not a part of Lampa, is not included in its distribution and is released separately.
+
+2. FREE USE
+
+2.1. The Author grants a free, non-exclusive, irrevocable and non-revocable licence to use the Plugin for personal, non-commercial purposes: installing and running it in Lampa on personal devices, browsing your own lists, changing your own appearance and layout settings, and using it in your own projects without changing the source code.
+
+2.2. Redistribution of the Plugin as-is (re-uploading the ready-made lampa-vision.js file, mirroring the official release, or linking to it) is allowed without additional approval, provided this agreement is kept and authorship is stated.
+
+3. NO COPYING, MODIFICATION OR REDISTRIBUTION
+
+3.1. It is not permitted to copy, reproduce, decompile or otherwise extract the source code of the Plugin, to modify it, to create derivative works, forks, modifications or new versions (including ones based on the Plugin code), or to publish or distribute them without the Author’s prior written permission.
+
+3.2. Anyone who wishes to extend the Plugin or to use the code written for it in their own project must ask the Author for written permission in advance. Permission is granted case by case; silence or a lack of an answer does not count as permission.
+
+3.3. The Author may grant written permission to use the Plugin code on terms they consider appropriate, including requirements about attribution and a time limit.
+
+4. NO WARRANTY
+
+4.1. The Plugin is provided “as is”, without warranty of fitness, merchantability, non-infringement or freedom from errors. The Author is not liable for any loss arising from the use of, or inability to use, the Plugin, including data loss, the unavailability of the Lampa service, and any indirect loss.
+
+5. DISCLAIMER: RELATION TO LAMPA, TRADEMARKS AND DATA
+
+5.1. The Plugin is not affiliated with Lampa or its rights holders. The Author is not an employee, partner, representative or agent of Lampa, has no contractual relations with it, and receives no income, payment or other remuneration from it.
+
+5.2. The names “Lampa Vision” and “Lampa” and other names are used only to describe compatibility. Rights to trademarks, names and design belong to their respective owners.
+
+5.3. The Plugin does not require a subscription, a payment or an account, does not request or store logins, passwords, tokens or any other personal data of users, and does not collect usage statistics. The Plugin settings are stored in Lampa’s local storage on the user’s device.
+
+5.4. The Plugin changes the appearance of the Lampa interface only: it does not add, modify or remove native sections, cards, settings or media content. The author support button is voluntary — the Plugin is fully working without it.
+
+6. AMENDMENTS
+
+6.1. The Author may amend this agreement. A new revision applies from the moment it is published in the Repository and covers all subsequent uses of the Plugin.
+
+6.2. The Plugin distributed together with this agreement is distributed under the terms of section 5 (disclaimer) and section 3 (no copying or modification) as well.
+
+7. CONTACT
+
+7.1. Questions and permission requests: https://github.com/iHanatos/lampa-vision/issues
